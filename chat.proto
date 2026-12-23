@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package maniacos;
+
+service Chat {
+    rpc Signup (PeticionSignup) returns (Vacio);
+    rpc Login (PeticionLogear) returns (RespuestaLogin);
+    rpc ChatGeneral (PeticionChatGeneral) returns (Vacio);
+    rpc ChatPrivado (PeticionChatPrivado) returns (Vacio);
+    rpc ChatGrupo (PeticionChatGrupo) returns (Vacio);
+    rpc ChatCanal (PeticionChatCanal) returns (Vacio);
+    rpc Escuchar (Vacio) returns (stream Evento);
+    rpc CrearGrupo (PeticionNombre) returns (Sala);
+    rpc CrearCanal (PeticionNombre) returns (Sala);
+    rpc SuscribirCanal (PeticionesGruposyCanales) returns (Sala);
+    rpc UnirseGrupo (PeticionesGruposyCanales) returns (Sala);
+    rpc Historial (PeticionHistorial) returns (RespuestaHistorial);
+}
+
+message PeticionSignup {
+    string usuario = 1;
+    string password = 2;
+    int32 avatar = 3;
+}
+
+message PeticionLogear {
+    string usuario = 1;
+    string password = 2;
+}
+
+message RespuestaLogin {
+    int32 id_usuario = 1;
+    string nombre = 2;
+    int32 avatar = 3;
+    string token = 4;
+    repeated Sala grupos = 5;
+    repeated Sala canales = 6;
+}
+
+message Usuario{
+    int32 id = 1;
+    string nombre = 2;
+    int32 avatar = 3;
+}
+
+message UsuariosActivos {
+    repeated Usuario usuarios = 1;
+}
+
+message PeticionChatGeneral {
+    int32 chat_id = 1;
+    string contenido = 2;
+}
+
+message PeticionChatPrivado {
+    int32 destino_id = 1;
+    string contenido = 2;
+}
+
+message PeticionChatCanal {
+    int32 destino_id = 1;
+    string contenido = 2;
+}
+
+message PeticionChatGrupo {
+    int32 destino_id = 1;
+    string contenido = 2;
+}
+
+message MensajeRecibido{
+    string tipo = 1;
+    int32 remitente_id = 2;
+    string nombre_remitente = 3;
+    int32 chat_id = 4;
+    string contenido = 5;
+}
+
+message Evento {
+    oneof tipo_evento {
+        MensajeRecibido mensaje = 1;
+        UsuariosActivos activos = 2;
+    }
+}
+
+message PeticionNombre{
+    string nombre = 1;
+}
+
+message PeticionesGruposyCanales {
+    int32 id = 1;
+}
+
+message Sala {
+    int32 id = 1;
+    string nombre = 2;
+}
+
+message PeticionHistorial{
+    string tipo = 1;
+    int32 destino_id = 2;
+}
+
+message RespuestaHistorial{
+    repeated MensajeRecibido mensajes = 1;
+}
+message Vacio {}

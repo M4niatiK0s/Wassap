@@ -1,0 +1,13 @@
+# ==============================================================================
+# REQUISITO PREVIO DEL SISTEMA:
+# Es obligatorio tener instalado Python 3.9 o superior antes de instalar
+# estas dependencias (no viene incluido por defecto en Windows ni macOS).
+# Descarga oficial: https://www.python.org/downloads/
+# ==============================================================================
+
+# Interfaz grafica del cliente (Windows, GNU/Linux y macOS)
+# Requiere Python 3.9 o superior.
+# Cliente
+PyQt5
+grpcio
+grpcio-tools
