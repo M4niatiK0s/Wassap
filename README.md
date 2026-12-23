@@ -1,4 +1,6 @@
-# Maniacos Chat - Práctica 1 (Sistemas Distribuidos)
+# Maniacos Chat - Wassap (Sistemas Distribuidos)
+
+> **En desarrollo:** el cliente gráfico gRPC por ahora solo permite iniciar sesión.
 
 Sistema de mensajería instantánea basado en arquitectura **Cliente-Servidor** desarrollado en Python utilizando gRPC, interfaz gráfica multiplataforma en **PyQt5** y persistencia de datos en **Microsoft SQL Server**.
 
@@ -8,12 +10,12 @@ El servidor sin interfaz gráfica ya se encuentra desplegado y en ejecución con
 
 ## Estructura del Repositorio
 
-- `cliente_gui.py`: Aplicación principal del cliente con interfaz gráfica en PyQt5, gestión de hilos de red (`QThread`) y manejo de sesiones.
+- `cliente_gui_grpc.py`: Aplicación principal del cliente con interfaz gráfica en PyQt5, gestión de hilos de red (`QThread`) y manejo de sesiones.
 - `principal.py` / `principal.ui`: Definición visual de ventanas, pestañas y widgets generada con Qt Designer.
 - `chat.proto`: Contrato gRPC con el servicio y los mensajes (Protocol Buffers).
 - `server_grpc.py`: Servidor gRPC asíncrono (`asyncio`) que gestiona sesiones activas, autenticación y enrutamiento de mensajes.
 - `BaseDatos.py`: Capa de acceso a datos con consultas parametrizadas hacia Microsoft SQL Server.
-- `avatares/`: Recursos gráficos (`avatar_1.png` a `avatar_8.png`) disponibles para seleccionar foto de perfil al registrarse.
+- `Avatar1/`: Recursos gráficos (`avatar_1.png` a `avatar_8.png`) disponibles para seleccionar foto de perfil al registrarse.
 - `requirements.txt`: Archivo de dependencias necesarias para ejecutar el proyecto.
 - `LICENSE`: Licencia de código abierto del proyecto.
 
@@ -76,7 +78,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 6. Inicia la aplicación cliente:
    ```powershell
-   python cliente_gui.py
+   python cliente_gui_grpc.py
    ```
 
 ---
@@ -104,7 +106,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 5. Inicia la aplicación cliente:
    ```bash
-   python3 cliente_gui.py
+   python3 cliente_gui_grpc.py
    ```
 
 ---
@@ -132,7 +134,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 5. Inicia la aplicación cliente:
    ```bash
-   python3 cliente_gui.py
+   python3 cliente_gui_grpc.py
    ```
 
 ---
@@ -140,7 +142,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
 ## Guía de Conexión y Uso de la Aplicación
 
 1. **Pantalla de Inicio de Sesión / Registro:**
-   Al abrirse la ventana de `cliente_gui.py`, ingresa los siguientes parámetros:
+   Al abrirse la ventana de `cliente_gui_grpc.py`, ingresa los siguientes parámetros:
    - **Dirección IP:** `3.149.102.2`
    - **Puerto:** `3025`
    - **Usuario:** Tu nombre de usuario.
