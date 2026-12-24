@@ -53,6 +53,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.avatares_usuarios = {}
         self.label_avatar.setScaledContents(True)
 
+    def _metadata(self):
+        return [("token",self.token)]
+
     def conectar_servidor(self):
         host = self.inp_ip.text().strip()
         port = self.inp_puerto.text().strip()
@@ -75,12 +78,37 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         try:
             res = self.stub.Login(chat_pb2.PeticionLogear(usuario=user, password=password),timeout = 10)
         except grpc.RpcError as e:
-            QMessageBox.warning(self,"Error",e.details())
-            return
-        
+            if "incorrectos" in e.details().lower():
+                repuesta = QMessageBox.question(self, "Usuario no encontrado",
+                                                f"{e.details()}.\n\n¿Deseas agregar '{user} como un usuario nuevo?",QMessageBox.Yes | QMessageBox.No)
+                if repuesta != QMessageBox.Yes:
+                    return
+                avatar_id = int(self.combo_avatar.currentText().replace("avatar_","").replace(".png",""))
+                try:
+                    self.stub.Signup(
+                        chat_pb2.PeticionSignup(usuario=user, password = password, avatar= avatar_id),timeout=10
+                    )
+                    res = self.stub.Login(chat_pb2.PeticionLogear(usuario=user,password=password),timeout=10)
+                except grpc.RpcError as e2:
+                    QMessageBox.warning(self, "Error de resgistro", e2.details())
+                    return
+            else:
+                QMessageBox.warning(self,"Error",e.details())        
+                return
+            
         self.token = res.token
         self.mi_id = res.id_usuario
         self.mi_usuario = user
+        self.combo_mis_grupos.blockSignals(True)
+        self.combo_mis_grupos.clear()
+        for g in res.grupos:
+            self.combo_mis_grupos.addItem(f"{g.nombre} (ID: {g.id})")
+        self.combo_mis_grupos.blockSignals(False)
+        self.combo_mis_canales.blockSignals(True)
+        self.combo_mis_canales.clear()
+        for c in res.canales:
+            self.combo_mis_canales.addItem(f"{c.nombre} (ID: {c.id})")
+        self.combo_mis_canales.blockSignals(False)
         self.stackedWidget.setCurrentIndex(1)
         self.setWindowTitle(f"Maniacos Chat - {user} (Conectado)")
         
@@ -384,11 +412,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def closeEvent(self, event):
         if self.canal:
-            self.canal.stop()
+            self.canal.close()
         event.accept()
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":¡
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
