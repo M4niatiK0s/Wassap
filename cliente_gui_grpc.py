@@ -21,6 +21,35 @@ from PyQt5.QtCore import QThread, pyqtSignal
 from PyQt5.QtGui import QPixmap, QImageReader
 from principal import Ui_MainWindow
 
+#Hilo para manejar que le  va llegando al Main
+class HiloEscucha(QThread):
+    mensaje_recibido = pyqtSignal(object)
+    activos_recibidos = pyqtSignal(object)
+    desconectados = pyqtSignal(str)
+    
+    def __init__(self, stub, metadata):
+        super().__init__()
+        self.stub = stub
+        self.metadata = metadata
+        self.stream = None
+        
+    def run(self):
+        try:
+            self.stream = self.stub.Escuchar(chat_pb2.Vacio(), metadata = self.metadata)
+            for evento in self.stream:
+                tipo = evento.WhichOneof("tipo_evento")
+                if tipo == "mensaje":
+                    self.mensaje_recibido.emit(evento.mensaje)
+                elif tipo == "activos":
+                    self.activos_recibidos.emit(evento.activos.usuarios)
+        except grpc.RpcError as e:
+            if e.code() != grpc.StatusCode.CANCELED:
+                self.desconectado.emite(e.details() or "Conexion perdida con el servidor")
+    
+    def detener(self):
+        if self.stream:
+            self.stream.cancel()
+
 
 class MainWindow(QMainWindow, Ui_MainWindow):
     def __init__(self, *args, **kwargs):
@@ -416,7 +445,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         event.accept()
 
 
-if __name__ == "__main__":¡
+if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
