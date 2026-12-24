@@ -131,12 +131,6 @@ class ServicioChat(chat_pb2_grpc.ChatServicer):
                 await buzon.put(evento)
                 
         return chat_pb2.Vacio()
-                
-    async def usuario_de(self, context):
-        token = dict(context.invocation_metadata()).get("token")
-        if token not in self.sesiones:
-            await context.abort(grpc.StatusCode.UNAUTHENTICATED, "Inicia sesion primero")
-        return self.sesiones[token]
     
     async def Escuchar(self, request, context):
         usuario = await self.usuario_de(context)
