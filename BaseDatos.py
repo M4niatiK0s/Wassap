@@ -152,7 +152,7 @@ class BaseDatos:
             return _error_excepcion(e)
         
         if resultado is None or (resultado["contrasena"] != passwd):
-            return _error("credenciales_no_validas",f"Contraseña y/o usuario incorrectos")
+            return _error("credenciales_no_validas","Contraseña y/o usuario incorrectos")
         del resultado["contrasena"]
 
             
@@ -329,6 +329,14 @@ class BaseDatos:
     #Obetener la conversacion o lo qeu habia en el canal
     def obtener_historial(self, tipo_de_chat: str, destino_id: int, mi_usuario_id: int = None):
         try:
+            if tipo_de_chat in ("grupo","canal"):
+                tabla,col = (("miembros_grupo","grupo_id") if tipo_de_chat == "grupo" else ("suscripciones_canal","canal_id"))
+                permitido = self._ejecutar_query(
+                    f"SELECT 1 AS ok FROM maniacosdb.{tabla} WHERE {col} = ? AND usuario_id = ?",(destino_id, mi_usuario_id),devolver="una")
+                if not permitido:
+                    return _error("sin permiso", "No tienes acceso al chat")
+            
+            
             if tipo_de_chat == "general":
                 query = """SELECT T1.usuario, T2.contenido
                             FROM maniacosdb.mensajes T2

@@ -143,7 +143,8 @@ class ServicioChat(chat_pb2_grpc.ChatServicer):
                 yield await buzon.get()
         finally:
              # Aqui ya se desconecto el usuario
-            self.buzones.pop(usuario["id"],None)
+            if self.buzones.get(usuario["id"]) is buzon:
+                self.buzones.pop(usuario["id"])
             await self.avisar_conectados()
             
     async def CrearCanal(self, request, context):
