@@ -44,7 +44,7 @@ class Ui_MainWindow(object):
         self.inp_password = QLineEdit(self.page)
         self.inp_password.setObjectName(u"inp_password")
         self.inp_password.setGeometry(QRect(400, 200, 113, 32))
-        self.inp_password.setEchoMode(QLineEdit.EchoMode.Password)
+        self.inp_password.setEchoMode(QLineEdit.Password)
         self.combo_avatar = QComboBox(self.page)
         self.combo_avatar.addItem("")
         self.combo_avatar.addItem("")

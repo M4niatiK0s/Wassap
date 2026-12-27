@@ -123,6 +123,9 @@ class Ui_MainWindow(object):
         self.combo_mis_grupos = QtWidgets.QComboBox(self.tab_3)
         self.combo_mis_grupos.setGeometry(QtCore.QRect(10, 20, 141, 32))
         self.combo_mis_grupos.setObjectName("combo_mis_grupos")
+        self.btn_unir_a_grupo = QtWidgets.QPushButton(self.tab_3)
+        self.btn_unir_a_grupo.setGeometry(QtCore.QRect(40, 100, 88, 34))
+        self.btn_unir_a_grupo.setObjectName("btn_unir_a_grupo")
         self.tabWidget.addTab(self.tab_3, "")
         self.tab_4 = QtWidgets.QWidget()
         self.tab_4.setObjectName("tab_4")
@@ -160,7 +163,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
         self.stackedWidget.setCurrentIndex(1)
-        self.tabWidget.setCurrentIndex(1)
+        self.tabWidget.setCurrentIndex(2)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):
@@ -190,6 +193,7 @@ class Ui_MainWindow(object):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("MainWindow", "Privado"))
         self.btn_enviar_grupo.setText(_translate("MainWindow", "Enviar"))
         self.btn_crear_grupo.setText(_translate("MainWindow", "Crear"))
+        self.btn_unir_a_grupo.setText(_translate("MainWindow", "Agregar"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), _translate("MainWindow", "Grupos"))
         self.inp_nombre_canal.setText(_translate("MainWindow", "Canal a crear"))
         self.btn_enviar_can.setText(_translate("MainWindow", "Enviar"))
