@@ -65,15 +65,9 @@ def suscribir(usuario_id, canal_id):
                     respuesta["datos"]["nombre"] = fila["nombre"]
         return respuesta
 
-def unirse_grupo(usuario_id,grupo_id):
+def agregar(admin_id, grupo_id,nombre_usuario):
     with BaseDatos() as db:
-        respuesta = db.unirse_grupo(usuario_id, grupo_id)
-        if respuesta["ok"]:
-            grupos = db.obtener_grupos_usuario(usuario_id)
-            for fila in grupos["datos"] or []:
-                if fila["id"] == grupo_id:
-                    respuesta["datos"]["nombre"] = fila["nombre"]
-        return respuesta
+        return db.agregar_miembro(admin_id,grupo_id,nombre_usuario)
     
 def historial(tipo, destino_id, usuario_id):
     with BaseDatos() as db:
@@ -243,15 +237,21 @@ class ServicioChat(chat_pb2_grpc.ChatServicer):
         
         return chat_pb2.Sala(id=respuesta["datos"]["canal_id"],nombre=respuesta["datos"]["nombre"])
     
-    async def UnirseGrupo(self, request, context):
+    async def AgregarMiembro(self, request, context):
         usuario = await self.usuario_de(context)
-        respuesta = await asyncio.to_thread(unirse_grupo,usuario["id"],request.id)
-
+        respuesta = await asyncio.to_thread(agregar,usuario["id"],request.grupo_id, request.usuario)
         if not respuesta["ok"]:
             await context.abort(grpc.StatusCode.INVALID_ARGUMENT, respuesta["mensaje"])
-        
-        return chat_pb2.Sala(id=respuesta["datos"]["grupo_id"],nombre=respuesta["datos"]["nombre"])
             
+        datos = respuesta["datos"]
+        buzon = self.buzones.get(datos["usuario_id"])
+        
+        if buzon:
+            sala = chat_pb2.Sala(id=datos["grupo_id"],nombre = datos["nombre"])
+            await buzon.put(chat_pb2.Evento(nuevo_grupo = sala))
+        return chat_pb2.Vacio()
+        
+                
     async def Historial(self, request, context):
         usuario = await self.usuario_de(context)
         respuesta = await asyncio.to_thread(historial,request.tipo,request.destino_id,usuario["id"])

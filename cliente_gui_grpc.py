@@ -16,9 +16,9 @@ import sys
 import os
 import grpc
 import chat_pb2, chat_pb2_grpc
-from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox
+from PyQt5.QtWidgets import QApplication, QMainWindow, QMessageBox, QInputDialog
 from PyQt5.QtCore import QThread, pyqtSignal
-from PyQt5.QtGui import QPixmap, QImageReader
+from PyQt5.QtGui import QPixmap
 from principal import Ui_MainWindow
 
 #Hilo para manejar que le  va llegando al Main
@@ -26,6 +26,7 @@ class HiloEscucha(QThread):
     mensaje_recibido = pyqtSignal(object)
     activos_recibidos = pyqtSignal(object)
     desconectados = pyqtSignal(str)
+    grupo_nuevo = pyqtSignal(object)
     
     def __init__(self, stub, metadata):
         super().__init__()
@@ -42,9 +43,11 @@ class HiloEscucha(QThread):
                     self.mensaje_recibido.emit(evento.mensaje)
                 elif tipo == "activos":
                     self.activos_recibidos.emit(evento.activos.usuarios)
+                elif tipo == "nuevo_grupo":
+                    self.grupo_nuevo.emit(evento.nuevo_grupo)
         except grpc.RpcError as e:
             if e.code() != grpc.StatusCode.CANCELLED:
-                self.desconectado.emit(e.details() or "Conexion perdida con el servidor")
+                self.desconectados.emit(e.details() or "Conexion perdida con el servidor")
     
     def detener(self):
         if self.stream:
@@ -67,7 +70,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.coneccion = None
         self.mi_id = None
         self.mi_usuario = None
-        self.historial_grupos = {}
 
         self.btn_conectar.clicked.connect(self.conectar_servidor)
         self.btn_enviar_gen.clicked.connect(self.enviar_general)
@@ -77,11 +79,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.btn_enviar_can.clicked.connect(self.enviar_canal)
         self.btn_crear_canal.clicked.connect(self.crear_canal)
         self.btn_suscribir.clicked.connect(self.suscribirse_canal)
+        self.btn_unir_a_grupo.clicked.connect(self.agregar_a_grupo)
         self.combo_contactos.currentIndexChanged.connect(self.actualizar_vista_privado)
         self.combo_mis_grupos.currentIndexChanged.connect(self.actualizar_vista_grupo)
         self.combo_mis_canales.currentIndexChanged.connect(self.actualizar_vista_canal)
         self.avatares_usuarios = {}
         self.label_avatar.setScaledContents(True)
+        
 
     def _metadata(self):
         return [("token",self.token)]
@@ -104,19 +108,16 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.lista_general.addItem(f"{msg.nombre_remitente}: {msg.contenido}")
         
         elif msg.tipo == "privado":
-            self.lista_privada.addItem(f"{msg.nombre_remitente}: {msg.contenido}")
+            if msg.remitente_id == self.combo_contactos.currentData():
+                self.lista_privada.addItem(f"{msg.nombre_remitente}: {msg.contenido}")
         
         elif msg.tipo == "grupo":
-            grupo_id = str(msg.chat_id)
-            texto = f"{msg.nombre_remitente}: {msg.contenido}"
-            self.historial_grupos.setdefault(grupo_id, []).append(texto)
-            
-            if self.combo_mis_grupos.count() > 0 and f"ID: {grupo_id}" in self.combo_mis_grupos.currentText():
-                self.lista_grupo.addItem(texto)
-        
+            if msg.chat_id == self.combo_mis_grupos.currentData():
+                self.lista_grupo.addItem(f"{msg.nombre_remitente}: {msg.contenido}")
         elif msg.tipo == "canal":
-            remitente = "Tu" if msg.nombre_remitente == self.mi_usuario else msg.nombre_remitente 
-            self.lista_canales.addItem(f"{remitente} (Canal {msg.chat_id}: {msg.contenido})")
+            if msg.chat_id == self.combo_mis_canales.currentData():
+                remitente = "Tu" if msg.nombre_remitente == self.mi_usuario else msg.nombre_remitente 
+                self.lista_canales.addItem(f"{remitente}: {msg.contenido}")
         
     def al_desconectar(self, motivo):
         QMessageBox.warning(self,"Desconectado" ,motivo)
@@ -192,7 +193,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.hilo.mensaje_recibido.connect(self.al_recibir_mensaje)
         self.hilo.activos_recibidos.connect(self.al_recibir_activos)
         self.hilo.desconectados.connect(self.al_desconectar)
+        self.hilo.grupo_nuevo.connect(self.al_nuevo_grupo)
         self.hilo.start()
+        self.cargar_historial("general",1,self.lista_general)
+        self.actualizar_vista_grupo()
+        self.actualizar_vista_canal()
         
 
     def enviar_general(self):
@@ -282,7 +287,6 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return
         
         texto = f"Tú: {msg}"
-        self.historial_grupos.setdefault(str(seleccion),[]).append(texto)
         self.lista_grupo.addItem(texto)        
         self.inp_msg_grup.clear()
 
@@ -332,10 +336,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.warning(self, "Aviso", "El ID del canal debe ser un número.")
             return
         
-        canal_id = canal_id.strip().isnumeric()    
+        canal_id = int(canal_id.strip())   
         try:
             sala = self.stub.SuscribirCanal(
-                chat_pb2.PeticionesGruposyCanales(id=canal_id),
+                chat_pb2.PeticionCanal(id=canal_id),
                 metadata = self._metadata(),
                 timeout = 10)
         except grpc.RpcError as e:
@@ -344,20 +348,57 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         
         self.combo_mis_canales.addItem(f"{sala.nombre} (ID: {sala.id})",sala.id)
     
+    def agregar_a_grupo(self):
+        grupo_id = self.combo_mis_grupos.currentData()
+        if not grupo_id:
+            QMessageBox.warning(self,"Aviso", "Seleccio a un grupo")
+            return
+        nombre, ok = QInputDialog.getText(self, "Agregar", "Nombre del usuario: ")
+        if not ok or not nombre.strip():
+            return
+        
+        try:
+            self.stub.AgregarMiembro(
+                chat_pb2.PeticionMiembro(grupo_id=grupo_id, usuario=nombre.strip()),
+                metadata = self._metadata(),
+                timeout=10
+            )
+        except grpc.RpcError as e:
+            QMessageBox.warning(self,"Error",e.details())
+            return
+        QMessageBox.information(self,"Listo", "Usuario agregado.")
+        
+    def al_nuevo_grupo(self,sala):
+        if self.combo_mis_grupos.findData(sala.id) == -1:
+            self.combo_mis_grupos.addItem(f"{sala.nombre} (ID: {sala.id})",sala.id)
+    
+    
+    
+    def cargar_historial(self,tipo,destino_id,lista):
+        lista.clear()
+        try:
+            res = self.stub.Historial(
+                chat_pb2.PeticionHistorial(tipo=tipo,destino_id=destino_id),
+                metadata = self._metadata(),
+                timeout =10)
+        except grpc.RpcError as e:
+            QMessageBox.warning(self,"Error", e.details())
+            return
+        for mensaje in res.mensajes:
+            lista.addItem(f"{mensaje.nombre_remitente}: {mensaje.contenido}")
     
         
     def actualizar_vista_grupo(self):
-        self.lista_grupo.clear()
-        if self.combo_mis_grupos.count() > 0:
-            seleccion = self.combo_mis_grupos.currentText()
-            try:
-                grupo_id = seleccion.split("ID: ")[1].replace(")", "").strip()
-                if grupo_id in self.historial_grupos:
-                    for mensaje in self.historial_grupos[grupo_id]:
-                        self.lista_grupo.addItem(mensaje)
-            except IndexError:
-                pass
-
+        grupo_id = self.combo_mis_grupos.currentData()
+        if grupo_id:
+            self.cargar_historial("grupo",grupo_id,self.lista_grupo)
+            
+            
+    def actualizar_vista_canal(self):
+        canal_id = self.combo_mis_canales.currentData()
+        if canal_id:
+            self.cargar_historial("canal",canal_id,self.lista_canales)
+    
     def actualizar_vista_privado(self):
         self.lista_privada.clear()
         if self.combo_contactos.count() > 0:
@@ -365,7 +406,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if not dest_id:
                 return
             
-            self.enviar_red(f"<pedir_historial>privado::{dest_id}|")
+            self.cargar_historial("privado", dest_id,self.lista_privada)
             
             avatar_id = self.avatares_usuarios.get(str(dest_id), "1")
             base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -386,17 +427,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         else:
             self.label_avatar.clear()
-                
-
-    def actualizar_vista_canal(self):
-        self.lista_canales.clear()
-        if self.combo_mis_canales.count() > 0:
-            seleccion = self.combo_mis_canales.currentText()
-            try:
-                canal_id = seleccion.split("ID: ")[1].replace(")", "").strip()
-                self.enviar_red(f"<pedir_historial>canal::{canal_id}|")
-            except IndexError:
-                pass
+        
             
     
 

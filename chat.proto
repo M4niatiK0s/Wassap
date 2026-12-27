@@ -12,9 +12,9 @@ service Chat {
     rpc Escuchar (Vacio) returns (stream Evento);
     rpc CrearGrupo (PeticionNombre) returns (Sala);
     rpc CrearCanal (PeticionNombre) returns (Sala);
-    rpc SuscribirCanal (PeticionesGruposyCanales) returns (Sala);
-    rpc UnirseGrupo (PeticionesGruposyCanales) returns (Sala);
+    rpc SuscribirCanal (PeticionCanal) returns (Sala);
     rpc Historial (PeticionHistorial) returns (RespuestaHistorial);
+    rpc AgregarMiembro (PeticionMiembro) returns (Vacio);
 }
 
 message PeticionSignup {
@@ -79,6 +79,7 @@ message Evento {
     oneof tipo_evento {
         MensajeRecibido mensaje = 1;
         UsuariosActivos activos = 2;
+        Sala nuevo_grupo = 3;
     }
 }
 
@@ -86,7 +87,7 @@ message PeticionNombre{
     string nombre = 1;
 }
 
-message PeticionesGruposyCanales {
+message PeticionCanal {
     int32 id = 1;
 }
 
@@ -102,5 +103,10 @@ message PeticionHistorial{
 
 message RespuestaHistorial{
     repeated MensajeRecibido mensajes = 1;
+}
+
+message PeticionMiembro{
+    int32 grupo_id = 1;
+    string usuario = 2;
 }
 message Vacio {}

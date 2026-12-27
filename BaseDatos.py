@@ -264,15 +264,31 @@ class BaseDatos:
         except Exception as e:
             return _error_excepcion(e)
         
-    # Unirse a un grupo
-    def unirse_grupo(self, usuario_id: int, grupo_id:int):
+    # Agregar  miembros a un grupo
+    def agregar_miembro(self, admin_id: int, grupo_id: int, nombre_usuario: str):
         try:
-            query = """INSERT INTO maniacosdb.miembros_grupo (grupo_id, usuario_id, rol) VALUES (?, ?, 'miembro')"""
-            self._ejecutar_query(query, (grupo_id, usuario_id))
-            return _ok({"grupo_id": grupo_id})
+            query_admin = """SELECT 1 AS ok FROM  maniacosdb.miembros_grupo WHERE grupo_id = ? AND usuario_id = ? AND rol = 'admin' """
+            es_admin = self._ejecutar_query(query_admin,(grupo_id,admin_id),devolver="una")
+            if not es_admin:
+                return _error("sin_permiso", "Solo el admin puede agregar miembros")
+            
+            query_usuario = """SELECT id FROM maniacosdb.usuarios WHERE usuario = ?"""
+            usuario = self._ejecutar_query(query_usuario,(nombre_usuario,),devolver="una")
+            if not usuario:
+                return _error("no_existe","Ese usuario no existe")
+            
+            query_validacion = """SELECT 1 AS ok FROM maniacosdb.miembros_grupo WHERE grupo_id = ? AND usuario_id = ?"""
+            ya_esta = self._ejecutar_query(query_validacion,(grupo_id,usuario["id"]),devolver="una")
+            if ya_esta:
+                return _error("ya_es_miembro","Ese usuario ya está en el grupo")
+            
+            query_insertar = """INSERT INTO maniacosdb.miembros_grupo (grupo_id, usuario_id, rol) VALUES (?,?,'miembro')"""
+            self._ejecutar_query(query_insertar,(grupo_id,usuario["id"]))
+            query_grupo = """SELECT nombre FROM maniacosdb.grupos WHERE id = ?"""
+            grupo = self._ejecutar_query(query_grupo,(grupo_id,),devolver="una")
+            return _ok({"usuario_id":usuario["id"], "grupo_id":grupo_id, "nombre":grupo["nombre"]})
         except Exception as e:
             return _error_excepcion(e)
-
 
     # Crear un nuevo canal
     def crear_canal(self, nombre: str, creador_id: int):

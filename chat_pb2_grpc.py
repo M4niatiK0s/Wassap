@@ -81,18 +81,18 @@ class ChatStub:
                 _registered_method=True)
         self.SuscribirCanal = channel.unary_unary(
                 '/maniacos.Chat/SuscribirCanal',
-                request_serializer=chat__pb2.PeticionesGruposyCanales.SerializeToString,
-                response_deserializer=chat__pb2.Sala.FromString,
-                _registered_method=True)
-        self.UnirseGrupo = channel.unary_unary(
-                '/maniacos.Chat/UnirseGrupo',
-                request_serializer=chat__pb2.PeticionesGruposyCanales.SerializeToString,
+                request_serializer=chat__pb2.PeticionCanal.SerializeToString,
                 response_deserializer=chat__pb2.Sala.FromString,
                 _registered_method=True)
         self.Historial = channel.unary_unary(
                 '/maniacos.Chat/Historial',
                 request_serializer=chat__pb2.PeticionHistorial.SerializeToString,
                 response_deserializer=chat__pb2.RespuestaHistorial.FromString,
+                _registered_method=True)
+        self.AgregarMiembro = channel.unary_unary(
+                '/maniacos.Chat/AgregarMiembro',
+                request_serializer=chat__pb2.PeticionMiembro.SerializeToString,
+                response_deserializer=chat__pb2.Vacio.FromString,
                 _registered_method=True)
 
 
@@ -159,13 +159,13 @@ class ChatServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def UnirseGrupo(self, request, context):
+    def Historial(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def Historial(self, request, context):
+    def AgregarMiembro(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -221,18 +221,18 @@ def add_ChatServicer_to_server(servicer, server):
             ),
             'SuscribirCanal': grpc.unary_unary_rpc_method_handler(
                     servicer.SuscribirCanal,
-                    request_deserializer=chat__pb2.PeticionesGruposyCanales.FromString,
-                    response_serializer=chat__pb2.Sala.SerializeToString,
-            ),
-            'UnirseGrupo': grpc.unary_unary_rpc_method_handler(
-                    servicer.UnirseGrupo,
-                    request_deserializer=chat__pb2.PeticionesGruposyCanales.FromString,
+                    request_deserializer=chat__pb2.PeticionCanal.FromString,
                     response_serializer=chat__pb2.Sala.SerializeToString,
             ),
             'Historial': grpc.unary_unary_rpc_method_handler(
                     servicer.Historial,
                     request_deserializer=chat__pb2.PeticionHistorial.FromString,
                     response_serializer=chat__pb2.RespuestaHistorial.SerializeToString,
+            ),
+            'AgregarMiembro': grpc.unary_unary_rpc_method_handler(
+                    servicer.AgregarMiembro,
+                    request_deserializer=chat__pb2.PeticionMiembro.FromString,
+                    response_serializer=chat__pb2.Vacio.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -503,34 +503,7 @@ class Chat:
             request,
             target,
             '/maniacos.Chat/SuscribirCanal',
-            chat__pb2.PeticionesGruposyCanales.SerializeToString,
-            chat__pb2.Sala.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
-    def UnirseGrupo(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/maniacos.Chat/UnirseGrupo',
-            chat__pb2.PeticionesGruposyCanales.SerializeToString,
+            chat__pb2.PeticionCanal.SerializeToString,
             chat__pb2.Sala.FromString,
             options,
             channel_credentials,
@@ -559,6 +532,33 @@ class Chat:
             '/maniacos.Chat/Historial',
             chat__pb2.PeticionHistorial.SerializeToString,
             chat__pb2.RespuestaHistorial.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AgregarMiembro(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/maniacos.Chat/AgregarMiembro',
+            chat__pb2.PeticionMiembro.SerializeToString,
+            chat__pb2.Vacio.FromString,
             options,
             channel_credentials,
             insecure,

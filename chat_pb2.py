@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\nchat.proto\x12\x08maniacos\"C\n\x0ePeticionSignup\x12\x0f\n\x07usuario\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\"3\n\x0ePeticionLogear\x12\x0f\n\x07usuario\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\"\x94\x01\n\x0eRespuestaLogin\x12\x12\n\nid_usuario\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\x12\r\n\x05token\x18\x04 \x01(\t\x12\x1e\n\x06grupos\x18\x05 \x03(\x0b\x32\x0e.maniacos.Sala\x12\x1f\n\x07\x63\x61nales\x18\x06 \x03(\x0b\x32\x0e.maniacos.Sala\"5\n\x07Usuario\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\"6\n\x0fUsuariosActivos\x12#\n\x08usuarios\x18\x01 \x03(\x0b\x32\x11.maniacos.Usuario\"9\n\x13PeticionChatGeneral\x12\x0f\n\x07\x63hat_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\"<\n\x13PeticionChatPrivado\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\":\n\x11PeticionChatCanal\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\":\n\x11PeticionChatGrupo\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\"s\n\x0fMensajeRecibido\x12\x0c\n\x04tipo\x18\x01 \x01(\t\x12\x14\n\x0cremitente_id\x18\x02 \x01(\x05\x12\x18\n\x10nombre_remitente\x18\x03 \x01(\t\x12\x0f\n\x07\x63hat_id\x18\x04 \x01(\x05\x12\x11\n\tcontenido\x18\x05 \x01(\t\"s\n\x06\x45vento\x12,\n\x07mensaje\x18\x01 \x01(\x0b\x32\x19.maniacos.MensajeRecibidoH\x00\x12,\n\x07\x61\x63tivos\x18\x02 \x01(\x0b\x32\x19.maniacos.UsuariosActivosH\x00\x42\r\n\x0btipo_evento\" \n\x0ePeticionNombre\x12\x0e\n\x06nombre\x18\x01 \x01(\t\"&\n\x18PeticionesGruposyCanales\x12\n\n\x02id\x18\x01 \x01(\x05\"\"\n\x04Sala\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\"5\n\x11PeticionHistorial\x12\x0c\n\x04tipo\x18\x01 \x01(\t\x12\x12\n\ndestino_id\x18\x02 \x01(\x05\"A\n\x12RespuestaHistorial\x12+\n\x08mensajes\x18\x01 \x03(\x0b\x32\x19.maniacos.MensajeRecibido\"\x07\n\x05Vacio2\xde\x05\n\x04\x43hat\x12\x33\n\x06Signup\x12\x18.maniacos.PeticionSignup\x1a\x0f.maniacos.Vacio\x12;\n\x05Login\x12\x18.maniacos.PeticionLogear\x1a\x18.maniacos.RespuestaLogin\x12=\n\x0b\x43hatGeneral\x12\x1d.maniacos.PeticionChatGeneral\x1a\x0f.maniacos.Vacio\x12=\n\x0b\x43hatPrivado\x12\x1d.maniacos.PeticionChatPrivado\x1a\x0f.maniacos.Vacio\x12\x39\n\tChatGrupo\x12\x1b.maniacos.PeticionChatGrupo\x1a\x0f.maniacos.Vacio\x12\x39\n\tChatCanal\x12\x1b.maniacos.PeticionChatCanal\x1a\x0f.maniacos.Vacio\x12/\n\x08\x45scuchar\x12\x0f.maniacos.Vacio\x1a\x10.maniacos.Evento0\x01\x12\x36\n\nCrearGrupo\x12\x18.maniacos.PeticionNombre\x1a\x0e.maniacos.Sala\x12\x36\n\nCrearCanal\x12\x18.maniacos.PeticionNombre\x1a\x0e.maniacos.Sala\x12\x44\n\x0eSuscribirCanal\x12\".maniacos.PeticionesGruposyCanales\x1a\x0e.maniacos.Sala\x12\x41\n\x0bUnirseGrupo\x12\".maniacos.PeticionesGruposyCanales\x1a\x0e.maniacos.Sala\x12\x46\n\tHistorial\x12\x1b.maniacos.PeticionHistorial\x1a\x1c.maniacos.RespuestaHistorialb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\nchat.proto\x12\x08maniacos\"C\n\x0ePeticionSignup\x12\x0f\n\x07usuario\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\"3\n\x0ePeticionLogear\x12\x0f\n\x07usuario\x18\x01 \x01(\t\x12\x10\n\x08password\x18\x02 \x01(\t\"\x94\x01\n\x0eRespuestaLogin\x12\x12\n\nid_usuario\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\x12\r\n\x05token\x18\x04 \x01(\t\x12\x1e\n\x06grupos\x18\x05 \x03(\x0b\x32\x0e.maniacos.Sala\x12\x1f\n\x07\x63\x61nales\x18\x06 \x03(\x0b\x32\x0e.maniacos.Sala\"5\n\x07Usuario\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\x12\x0e\n\x06\x61vatar\x18\x03 \x01(\x05\"6\n\x0fUsuariosActivos\x12#\n\x08usuarios\x18\x01 \x03(\x0b\x32\x11.maniacos.Usuario\"9\n\x13PeticionChatGeneral\x12\x0f\n\x07\x63hat_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\"<\n\x13PeticionChatPrivado\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\":\n\x11PeticionChatCanal\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\":\n\x11PeticionChatGrupo\x12\x12\n\ndestino_id\x18\x01 \x01(\x05\x12\x11\n\tcontenido\x18\x02 \x01(\t\"s\n\x0fMensajeRecibido\x12\x0c\n\x04tipo\x18\x01 \x01(\t\x12\x14\n\x0cremitente_id\x18\x02 \x01(\x05\x12\x18\n\x10nombre_remitente\x18\x03 \x01(\t\x12\x0f\n\x07\x63hat_id\x18\x04 \x01(\x05\x12\x11\n\tcontenido\x18\x05 \x01(\t\"\x9a\x01\n\x06\x45vento\x12,\n\x07mensaje\x18\x01 \x01(\x0b\x32\x19.maniacos.MensajeRecibidoH\x00\x12,\n\x07\x61\x63tivos\x18\x02 \x01(\x0b\x32\x19.maniacos.UsuariosActivosH\x00\x12%\n\x0bnuevo_grupo\x18\x03 \x01(\x0b\x32\x0e.maniacos.SalaH\x00\x42\r\n\x0btipo_evento\" \n\x0ePeticionNombre\x12\x0e\n\x06nombre\x18\x01 \x01(\t\"\x1b\n\rPeticionCanal\x12\n\n\x02id\x18\x01 \x01(\x05\"\"\n\x04Sala\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0e\n\x06nombre\x18\x02 \x01(\t\"5\n\x11PeticionHistorial\x12\x0c\n\x04tipo\x18\x01 \x01(\t\x12\x12\n\ndestino_id\x18\x02 \x01(\x05\"A\n\x12RespuestaHistorial\x12+\n\x08mensajes\x18\x01 \x03(\x0b\x32\x19.maniacos.MensajeRecibido\"4\n\x0fPeticionMiembro\x12\x10\n\x08grupo_id\x18\x01 \x01(\x05\x12\x0f\n\x07usuario\x18\x02 \x01(\t\"\x07\n\x05Vacio2\xce\x05\n\x04\x43hat\x12\x33\n\x06Signup\x12\x18.maniacos.PeticionSignup\x1a\x0f.maniacos.Vacio\x12;\n\x05Login\x12\x18.maniacos.PeticionLogear\x1a\x18.maniacos.RespuestaLogin\x12=\n\x0b\x43hatGeneral\x12\x1d.maniacos.PeticionChatGeneral\x1a\x0f.maniacos.Vacio\x12=\n\x0b\x43hatPrivado\x12\x1d.maniacos.PeticionChatPrivado\x1a\x0f.maniacos.Vacio\x12\x39\n\tChatGrupo\x12\x1b.maniacos.PeticionChatGrupo\x1a\x0f.maniacos.Vacio\x12\x39\n\tChatCanal\x12\x1b.maniacos.PeticionChatCanal\x1a\x0f.maniacos.Vacio\x12/\n\x08\x45scuchar\x12\x0f.maniacos.Vacio\x1a\x10.maniacos.Evento0\x01\x12\x36\n\nCrearGrupo\x12\x18.maniacos.PeticionNombre\x1a\x0e.maniacos.Sala\x12\x36\n\nCrearCanal\x12\x18.maniacos.PeticionNombre\x1a\x0e.maniacos.Sala\x12\x39\n\x0eSuscribirCanal\x12\x17.maniacos.PeticionCanal\x1a\x0e.maniacos.Sala\x12\x46\n\tHistorial\x12\x1b.maniacos.PeticionHistorial\x1a\x1c.maniacos.RespuestaHistorial\x12<\n\x0e\x41gregarMiembro\x12\x19.maniacos.PeticionMiembro\x1a\x0f.maniacos.Vaciob\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -51,20 +51,22 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PETICIONCHATGRUPO']._serialized_end=647
   _globals['_MENSAJERECIBIDO']._serialized_start=649
   _globals['_MENSAJERECIBIDO']._serialized_end=764
-  _globals['_EVENTO']._serialized_start=766
-  _globals['_EVENTO']._serialized_end=881
-  _globals['_PETICIONNOMBRE']._serialized_start=883
-  _globals['_PETICIONNOMBRE']._serialized_end=915
-  _globals['_PETICIONESGRUPOSYCANALES']._serialized_start=917
-  _globals['_PETICIONESGRUPOSYCANALES']._serialized_end=955
-  _globals['_SALA']._serialized_start=957
-  _globals['_SALA']._serialized_end=991
-  _globals['_PETICIONHISTORIAL']._serialized_start=993
-  _globals['_PETICIONHISTORIAL']._serialized_end=1046
-  _globals['_RESPUESTAHISTORIAL']._serialized_start=1048
-  _globals['_RESPUESTAHISTORIAL']._serialized_end=1113
-  _globals['_VACIO']._serialized_start=1115
-  _globals['_VACIO']._serialized_end=1122
-  _globals['_CHAT']._serialized_start=1125
-  _globals['_CHAT']._serialized_end=1859
+  _globals['_EVENTO']._serialized_start=767
+  _globals['_EVENTO']._serialized_end=921
+  _globals['_PETICIONNOMBRE']._serialized_start=923
+  _globals['_PETICIONNOMBRE']._serialized_end=955
+  _globals['_PETICIONCANAL']._serialized_start=957
+  _globals['_PETICIONCANAL']._serialized_end=984
+  _globals['_SALA']._serialized_start=986
+  _globals['_SALA']._serialized_end=1020
+  _globals['_PETICIONHISTORIAL']._serialized_start=1022
+  _globals['_PETICIONHISTORIAL']._serialized_end=1075
+  _globals['_RESPUESTAHISTORIAL']._serialized_start=1077
+  _globals['_RESPUESTAHISTORIAL']._serialized_end=1142
+  _globals['_PETICIONMIEMBRO']._serialized_start=1144
+  _globals['_PETICIONMIEMBRO']._serialized_end=1196
+  _globals['_VACIO']._serialized_start=1198
+  _globals['_VACIO']._serialized_end=1205
+  _globals['_CHAT']._serialized_start=1208
+  _globals['_CHAT']._serialized_end=1926
 # @@protoc_insertion_point(module_scope)
