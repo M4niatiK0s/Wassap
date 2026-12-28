@@ -1,7 +1,5 @@
 # Maniacos Chat - Wassap (Sistemas Distribuidos)
 
-> **En desarrollo:** el cliente gráfico gRPC por ahora solo permite iniciar sesión.
-
 Sistema de mensajería instantánea basado en arquitectura **Cliente-Servidor** desarrollado en Python utilizando gRPC, interfaz gráfica multiplataforma en **PyQt5** y persistencia de datos en **Microsoft SQL Server**.
 
 El servidor sin interfaz gráfica ya se encuentra desplegado y en ejecución continua en el servidor remoto asignado al equipo (`3.149.102.2`, puerto `3025`), por lo que únicamente es necesario clonar este repositorio y ejecutar el cliente gráfico desde **Windows**, **GNU/Linux** o **macOS**.
@@ -23,7 +21,7 @@ El servidor sin interfaz gráfica ya se encuentra desplegado y en ejecución con
 
 ## Requisitos Previos por Sistema Operativo
 
-Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalados en todos los sistemas operativos, sigue los pasos correspondientes a tu sistema antes de clonar el proyecto:
+Dado que **Git** y **Python 3 (versión 3.10 o superior)** no vienen preinstalados en todos los sistemas operativos, sigue los pasos correspondientes a tu sistema antes de clonar el proyecto:
 
 ### 1. Windows
 1. **Instalar Git:**
@@ -37,7 +35,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    Abre una terminal y ejecuta:
    ```bash
    sudo apt update
-   sudo apt install -y git python3 python3-pip python3-venv
+   sudo apt install -y git python3 python3-pip python3-venv python3-pyqt5
    ```
 
 ### 3. macOS
@@ -62,8 +60,8 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 3. Clona el repositorio y entra a la carpeta del proyecto:
    ```powershell
-   git clone https://github.com/M4niatiK0s/Maniacos-CHAT.git
-   cd Maniacos-CHAT
+   git clone https://github.com/M4niatiK0s/Wassap.git
+   cd Wassap
    ```
 4. Crea y activa un entorno virtual de Python:
    ```powershell
@@ -74,7 +72,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
 5. Actualiza `pip` e instala las dependencias:
    ```powershell
    python -m pip install --upgrade pip
-   pip install -r requirements.txt
+   pip install --only-binary=:all: -r requirements.txt
    ```
 6. Inicia la aplicación cliente:
    ```powershell
@@ -91,18 +89,18 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 2. Clona el repositorio y entra a la carpeta del proyecto:
    ```bash
-   git clone https://github.com/M4niatiK0s/Maniacos-CHAT.git
-   cd Maniacos-CHAT
+   git clone https://github.com/M4niatiK0s/Wassap.git
+   cd Wassap
    ```
 3. Crea y activa el entorno virtual:
    ```bash
-   python3 -m venv venv
+   python3 -m venv --system-site-packages venv
    source ./venv/bin/activate
    ```
 4. Actualiza `pip` e instala las dependencias:
    ```bash
    pip install --upgrade pip
-   pip install -r requirements.txt
+   pip install --only-binary=:all: -r requirements.txt
    ```
 5. Inicia la aplicación cliente:
    ```bash
@@ -119,8 +117,8 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
    ```
 2. Clona el repositorio y entra a la carpeta del proyecto:
    ```bash
-   git clone https://github.com/M4niatiK0s/Maniacos-CHAT.git
-   cd Maniacos-CHAT
+   git clone https://github.com/M4niatiK0s/Wassap.git
+   cd Wassap
    ```
 3. Crea y activa el entorno virtual:
    ```bash
@@ -130,7 +128,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
 4. Actualiza `pip` e instala las dependencias:
    ```bash
    pip install --upgrade pip
-   pip install -r requirements.txt
+   pip install --only-binary=:all: -r requirements.txt
    ```
 5. Inicia la aplicación cliente:
    ```bash
@@ -157,7 +155,7 @@ Dado que **Git** y **Python 3 (versión 3.9 o superior)** no vienen preinstalado
 3. **Secciones del Chat:**
    - **General:** Sala pública global donde todos los usuarios conectados pueden enviar y leer mensajes en tiempo real, mostrando el nombre del remitente y el historial previo.
    - **Privado:** Permite seleccionar a cualquier usuario conectado en ese momento desde el menú desplegable superior para mantener una conversación directa uno a uno.
-   - **Grupos:** Permite crear nuevas salas grupales asignándoles un nombre y enviar mensajes visibles únicamente dentro de ese grupo.
+   - **Grupos:** Permite crear nuevas salas grupales asignándoles un nombre y enviar mensajes visibles únicamente dentro de ese grupo. Solo quien crea el grupo (admin) puede agregar miembros, escribiendo su nombre de usuario.
    - **Canales:** Permite crear un canal de difusión propio (donde únicamente el creador puede publicar mensajes) o suscribirse a un canal existente ingresando su ID numérico para visualizar sus publicaciones en modo de solo lectura.
 
 ---
