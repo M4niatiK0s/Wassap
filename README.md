@@ -26,6 +26,7 @@ Dado que **Git** y **Python 3 (versión 3.10 o superior)** no vienen preinstalad
 ### 1. Windows
 1. **Instalar Git:**
    - Descarga el instalador desde https://git-scm.com/downloads, ejecútalo y avanza con **Next** hasta finalizar (o abre PowerShell y ejecuta `winget install --id Git.Git -e --source winget`).
+   - **Si tuviste que instalar Git, cierra PowerShell (o CMD) y vuelve a abrirlo** antes de continuar; de lo contrario no reconocerá el comando `git`.
 2. **Instalar Python 3:**
    - Descarga el instalador oficial desde https://www.python.org/downloads/ .
    - Al abrir el instalador, **marca obligatoriamente la casilla "Add Python to PATH"** en la parte inferior antes de hacer clic en **Install Now**.
